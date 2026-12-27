@@ -25,7 +25,7 @@ const REMINDER_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 // 最後の動き（起票 or 返信）から 1営業日（土日祝を除く 9:00〜17:30 で 8.5時間）動きのない
 // 未完了を、起票者と最後に返信した人に知らせる。連絡待ちは先方待ちなので対象外。
 const STALE_AFTER_MS = 8.5 * 60 * 60 * 1000;
-const STALE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+const STALE_CHECK_INTERVAL_MS = 15 * 60 * 1000;
 // 一度にこれより多く該当したら1通にまとめる（初回や休み明けに通知が連打されないように）
 const STALE_INDIVIDUAL_MAX = 2;
 
@@ -315,8 +315,13 @@ export function useNotifications() {
         };
     }, [fetchTagData, fetchTeamNotifSettings, checkReminders]);
 
+    const lastStaleCheckRef = useRef<Date | null>(null);
     const checkStaleThreads = useCallback(async () => {
         if (!user) return;
+        // 判定は営業時間しか進まない。前回から営業時間が経っていなければ結果は同じなので引かない
+        // （開きっぱなしのタブが夜間・休日も全チームの未完了を引き続けていた）
+        const startedAt = new Date();
+        if (lastStaleCheckRef.current && businessMsBetween(lastStaleCheckRef.current, startedAt) === 0) return;
         try {
             // 全チームの未完了が対象で件数に上限が無いので、1000 行で切れないよう最後まで読む
             let data: StaleThreadRow[];
@@ -333,6 +338,7 @@ export function useNotifications() {
                 console.error('Failed to fetch stale threads:', error);
                 return;
             }
+            lastStaleCheckRef.current = startedAt;
 
             const now = new Date();
             const fresh: { thread: any; activityAt: string; byReply: boolean }[] = [];
@@ -392,6 +398,7 @@ export function useNotifications() {
     }, [user, isTeamNotifEnabled]);
 
     useEffect(() => {
+        lastStaleCheckRef.current = null;
         // 起動直後はチャネルごとの通知設定がまだ入っていないので少し待つ
         const first = setTimeout(checkStaleThreads, 30000);
         const interval = setInterval(checkStaleThreads, STALE_CHECK_INTERVAL_MS);

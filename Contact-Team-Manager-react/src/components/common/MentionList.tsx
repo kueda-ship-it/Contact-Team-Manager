@@ -66,7 +66,7 @@ export const MentionList: React.FC<MentionListProps> = ({ candidates, activeInde
                     }}>
                         {candidate.type === 'tag' ? '#' : (
                             candidate.avatar ? (
-                                <img src={candidate.avatar} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                                <img src={candidate.avatar} alt="" loading="lazy" decoding="async" width={24} height={24} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
                             ) : (
                                 candidate.display[0].toUpperCase()
                             )

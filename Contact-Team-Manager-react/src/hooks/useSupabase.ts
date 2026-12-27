@@ -178,6 +178,9 @@ const THREAD_COLS_SLIM = 'id,title,content,author,user_id,team_id,status,is_pinn
 const REPLY_COLS = 'id,thread_id,content,author,user_id,created_at,attachments';
 const REPLY_COLS_SLIM = 'id,thread_id,author,created_at';
 
+// profiles は勤怠・研修などの列を含めて 1 人約 1.4KB、全員で約 330KB。この画面が読む列だけにする（約 60KB）
+const PROFILE_COLS = 'id,email,display_name,avatar_url,role,is_active,updated_at';
+
 export function useThreads(
     teamId: number | string | null,
     limit: number = 50,
@@ -624,9 +627,9 @@ export function useProfiles() {
             if (!silent) setLoading(true);
             // 全社のプロフィールのマスタ。1000 行を超えても切れないよう 1000 行ずつ全件読む
             const data = await sharedFetch('profiles', () =>
-                selectAll<Profile>((from, to) => supabase
+                selectAll<Omit<Profile, 'created_at'>>((from, to) => supabase
                     .from('profiles')
-                    .select('*')
+                    .select(PROFILE_COLS)
                     .order('id', { ascending: true })
                     .range(from, to))
             , REF_STALE_MS);
@@ -727,7 +730,7 @@ export function useTagMembers(tagId: string | number | null) {
                 .from('tag_members')
                 .select(`
                     *,
-                    profile:profiles(*)
+                    profile:profiles(${PROFILE_COLS})
                 `)
                 .eq('tag_id', tagId);
 
@@ -884,7 +887,7 @@ export function useTeamMembers(teamId: number | string | null) {
                 .from('team_members')
                 .select(`
                     *,
-                    profile:profiles(*)
+                    profile:profiles(${PROFILE_COLS})
                 `)
                 .eq('team_id', teamId);
 

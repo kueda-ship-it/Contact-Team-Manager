@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../hooks/useAuth';
+import { uploadAvatar } from '../../lib/avatarUpload';
+import { useRefetchInterval } from '../../hooks/useRefetchInterval';
 import { useTeamMembers, useProfiles, useTeams, usePermissions, useUserMemberships, useTags } from '../../hooks/useSupabase';
 import { CustomSelect } from '../common/CustomSelect';
 import { msalInstance, signIn, signOut, initializeMsal, hasExternalAccessToken } from '../../lib/microsoftGraph';
@@ -43,12 +45,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
     const { profiles, refetch: refetchProfiles } = useProfiles();
     const { teams, refetch: refetchTeams } = useTeams();
     // teams / profiles は通常 10 分キャッシュ（Egress 対策）だが、ここは書き換える画面。
-    // 開いている間だけ短い間隔で取り直して、保存した内容がすぐ一覧に出るようにする。
-    useEffect(() => {
-        if (!isOpen) return;
-        const timer = setInterval(() => { refetchTeams(); refetchProfiles(); }, 20_000);
-        return () => clearInterval(timer);
-    }, [isOpen, refetchTeams, refetchProfiles]);
+    // 自分の保存は直後の refetch で出るので、他の人の変更だけ 60 秒ごとに拾う（裏タブでは止まる）
+    const refetchReference = React.useCallback(() => { refetchTeams(); refetchProfiles(); }, [refetchTeams, refetchProfiles]);
+    useRefetchInterval(refetchReference, 60_000, isOpen);
     // 設定内で対象チームを切り替えられるようにする（親から渡された値を初期値にする）
     const [teamScopeId, setTeamScopeId] = useState<string | null>(currentTeamIdProp);
     useEffect(() => { setTeamScopeId(currentTeamIdProp); }, [currentTeamIdProp]);
@@ -624,6 +623,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
             } else {
                 console.log('[handleSaveTeam] Success! Updated data:', data);
                 alert('チーム情報を正常に更新しました');
+                refetchTeams();
                 await fetchTeamDetails();
                 if (parentId) {
                     await handleFirstChannelCreation(parentId, currentTeamId);
@@ -812,11 +812,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                         if (!file || !user) return;
                                         openCrop(file, async (blob) => {
                                             try {
-                                                const fileName = `avatars/${user.id}-${Math.random()}.png`;
-                                                const { error: uploadError } = await supabase.storage.from('uploads').upload(fileName, blob, { contentType: 'image/png' });
-                                                if (uploadError) throw uploadError;
-                                                const { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
-                                                setAvatarUrl(data.publicUrl);
+                                                setAvatarUrl(await uploadAvatar(user.id, blob));
                                             } catch (err: any) {
                                                 alert('アップロード失敗: ' + err.message);
                                             }
@@ -873,11 +869,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                                     if (!file || !currentTeamId) return;
                                                     openCrop(file, async (blob) => {
                                                         try {
-                                                            const fileName = `avatars/team-${currentTeamId}-${Math.random()}.png`;
-                                                            const { error: uploadError } = await supabase.storage.from('uploads').upload(fileName, blob, { contentType: 'image/png' });
-                                                            if (uploadError) throw uploadError;
-                                                            const { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
-                                                            setTeamIconUrl(data.publicUrl);
+                                                            setTeamIconUrl(await uploadAvatar(`team-${currentTeamId}`, blob));
                                                         } catch (err: any) {
                                                             alert('アップロード失敗: ' + err.message);
                                                         }
@@ -1427,6 +1419,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                                 <img 
                                                     src={p.avatar_url} 
                                                     alt="" 
+                                                    loading="lazy"
+                                                    decoding="async"
                                                     style={{ width: '48px', height: '48px', borderRadius: '10px', objectFit: 'cover', border: '2px solid rgba(255,255,255,0.1)' }}
                                                 />
                                             ) : (
@@ -1546,11 +1540,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                                         const targetUserId = Array.from(selectedUserIds)[0];
                                                         openCrop(file, async (blob) => {
                                                             try {
-                                                                const fileName = `avatars/${targetUserId}-${Math.random()}.png`;
-                                                                const { error: uploadError } = await supabase.storage.from('uploads').upload(fileName, blob, { contentType: 'image/png' });
-                                                                if (uploadError) throw uploadError;
-                                                                const { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
-                                                                setEditAvatarUrl(data.publicUrl);
+                                                                setEditAvatarUrl(await uploadAvatar(targetUserId, blob));
                                                             } catch (err: any) {
                                                                 alert('アップロード失敗: ' + err.message);
                                                             }
@@ -1711,11 +1701,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                                                     if (!file) return;
                                                                     openCrop(file, async (blob) => {
                                                                         try {
-                                                                            const fileName = `avatars/mgmt-team-${Math.random()}.png`;
-                                                                            const { error: uploadError } = await supabase.storage.from('uploads').upload(fileName, blob, { contentType: 'image/png' });
-                                                                            if (uploadError) throw uploadError;
-                                                                            const { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
-                                                                            setMgmtTeamIconUrl(data.publicUrl);
+                                                                            setMgmtTeamIconUrl(await uploadAvatar('mgmt-team', blob));
                                                                         } catch (err: any) {
                                                                             alert('アップロード失敗: ' + err.message);
                                                                         }

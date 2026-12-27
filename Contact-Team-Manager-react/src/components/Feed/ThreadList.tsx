@@ -1410,7 +1410,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                                     <div className="avatar-container">
                                         <div className="avatar">
                                             {authorAvatar ? (
-                                                <img src={authorAvatar} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                                                <img src={authorAvatar} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
                                             ) : (
                                                 (thread.author && thread.author[0].toUpperCase())
                                             )}
@@ -1451,7 +1451,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                                                         <polyline points="20 6 9 17 4 12"></polyline>
                                                     </svg>
                                                     {!isAutoCompleted && (completerProfile?.avatar_url
-                                                        ? <img src={completerProfile.avatar_url} alt="" />
+                                                        ? <img src={completerProfile.avatar_url} alt="" loading="lazy" decoding="async" />
                                                         : <span className="tc-state-ini">{(completerName || '?').slice(0, 1)}</span>)}
                                                 </span>
                                             )}
@@ -1464,7 +1464,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                                                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                                                         </svg>
                                                         {waitingProfile?.avatar_url
-                                                            ? <img src={waitingProfile.avatar_url} alt="" />
+                                                            ? <img src={waitingProfile.avatar_url} alt="" loading="lazy" decoding="async" />
                                                             : <span className="tc-state-ini">{waitingName.slice(0, 1)}</span>}
                                                     </span>
                                                 );
@@ -1665,7 +1665,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                                                                     <div className="reply-header">
                                                                         <div className="avatar" style={{ width: '20px', height: '20px', fontSize: '0.6rem' }}>
                                                                             {replyAvatar ? (
-                                                                                <img src={replyAvatar} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                                                                                <img src={replyAvatar} alt="" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
                                                                             ) : (
                                                                                 (reply.author && reply.author[0].toUpperCase())
                                                                             )}

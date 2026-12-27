@@ -3,9 +3,10 @@
 // Workbox の precache を埋め込みつつ、独自の notificationclick ハンドラを保持する。
 import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
+import { isAvatarRequest, handleAvatarRequest } from '../src/sw/avatarCache.js';
 
 // SW_VERSION を変更すると、ブラウザが SW の更新を検出して再インストールする
-const SW_VERSION = '2026-04-21-5';
+const SW_VERSION = '2026-12-28-1';
 
 self.addEventListener('install', (event) => {
     console.log(`[sw] install (version=${SW_VERSION})`);
@@ -24,6 +25,8 @@ cleanupOutdatedCaches();
 // SPA ナビゲーションフォールバック
 const handler = createHandlerBoundToURL('/Contact-Team-Manager/index.html');
 registerRoute(new NavigationRoute(handler));
+
+registerRoute(isAvatarRequest, handleAvatarRequest);
 
 self.addEventListener('notificationclick', (event) => {
     console.log('[sw] notificationclick fired', { data: event.notification.data });

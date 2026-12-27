@@ -174,12 +174,14 @@ export const ImageCropModal: React.FC<ImageCropModalProps> = ({ imageSrc, onConf
         out.height = outSize;
         const ctx = out.getContext('2d')!;
 
+        ctx.imageSmoothingQuality = 'high';
         ctx.beginPath();
         ctx.arc(outSize / 2, outSize / 2, outSize / 2, 0, Math.PI * 2);
         ctx.clip();
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outSize, outSize);
 
-        out.toBlob(blob => { if (blob) onConfirm(blob); }, 'image/png');
+        // WebP に書き出せない Safari では PNG の Blob が返る（uploadAvatar が型を見て保存する）
+        out.toBlob(blob => { if (blob) onConfirm(blob); }, 'image/webp', 0.85);
     };
 
     return (
