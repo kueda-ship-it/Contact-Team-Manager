@@ -565,7 +565,11 @@ export function useTeams() {
     const [teams, setTeams] = useState<Team[]>([]);
     const [loading, setLoading] = useState(true);
 
+    const userId = user?.id;
     const fetchTeams = useCallback(async (silent = false) => {
+        // App はログイン画面の間もこの hook を呼ぶ。ログイン前の結果を共有キャッシュ（10 分）に
+        // 入れるとログイン直後もそれを使ってしまうので、ログインするまで取りに行かない
+        if (!userId) return;
         try {
             if (!silent) setLoading(true);
             const data = await sharedFetch('teams', async () => {
@@ -599,7 +603,7 @@ export function useTeams() {
         } finally {
             setLoading(false);
         }
-    }, [profile, memberships]);
+    }, [userId, profile, memberships]);
 
     // teams テーブルの realtime 購読は撤去 (#33 Egress 事故対策)。
     // 他ユーザーが管理画面で作成/更新/削除した変更は、タブ復帰時の
