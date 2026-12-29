@@ -187,7 +187,8 @@ export const ImageCropModal: React.FC<ImageCropModalProps> = ({ imageSrc, onConf
     return (
         <div style={{
             position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999
+            display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999,
+            paddingTop: 'var(--top-clear)'
         }}>
             <div style={{
                 background: 'var(--bg-secondary, #2a2b3d)', borderRadius: '16px',

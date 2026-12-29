@@ -1,0 +1,58 @@
+/* ============================================================
+   ios-top — iPhone のホーム画面から開いた時に、上がぼやけないようにする
+
+   iOS 26 以降は、時計の帯から下へ約36pt、iOS 自身が画面の手前にぼかしを重ねる。
+   index.html の status-bar-style が black-translucent の間は、ページ側から消せない。
+   そこで、文字・ボタン・枠線をその下へ逃がす。
+   ふつうのブラウザ、横向き、上の余白が 0 の端末では何も変わらない。
+
+   前提（index.html の <head>）:
+     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+     <meta name="apple-mobile-web-app-capable" content="yes">
+     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+   元: live-tracker index.css（2026-12-24 の版。iPhone で「はっきり見える」と確認済み）
+   ============================================================ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --edge-blur: 0px;      /* iOS のぼかしを避けるために、さらに下げる量 */
+  --header-row: 56px;    /* 見出しの1行の高さ */
+  --sheet-gap: 10px;     /* 下から出るシートを広げた時に、上へ残すすき間 */
+}
+/* text-wrap: pretty は Safari 26 から。-webkit-touch-callout は iOS だけ。
+   この2つで「iOS 26 以降の iPhone / iPad」を見分ける */
+@media (display-mode: standalone) {
+  @supports (text-wrap: pretty) and (-webkit-touch-callout: none) {
+    :root {
+      /* * 10 と min() で、上の余白が 0 の時（横向きなど）は 0 のままにする */
+      --edge-blur: min(34px, env(safe-area-inset-top, 0px) * 10);
+      --header-row: calc(56px - min(8px, env(safe-area-inset-top, 0px)));
+      --sheet-gap: calc(10px + min(14px, env(safe-area-inset-top, 0px)));
+    }
+  }
+}
+/* 上に置く物が、どこから始めればよいか */
+:root { --top-clear: calc(var(--safe-top) + var(--edge-blur)); }
+
+/* 見出しのある画面: 帯は画面の上端まで伸ばし、中身だけを下げる */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(var(--header-row) + var(--top-clear));
+  padding: var(--top-clear) 16px 0;
+  background: rgba(10, 10, 26, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* 見出しの無い画面（ログインなど）: いちばん外側の入れ物に付ける。
+   枠線やカードの上端も、この下から始まるようにする */
+.app-top-clear { padding-top: calc(var(--top-clear) + 16px); }
+
+/* 全画面のシートやモーダルの外側に付ける */
+.app-sheet-top { padding-top: calc(var(--safe-top) + var(--sheet-gap)); }

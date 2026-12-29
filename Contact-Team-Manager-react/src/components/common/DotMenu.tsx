@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { topClear } from '../../utils/topClear';
 
 interface DotMenuProps {
     open: boolean;
@@ -28,7 +29,7 @@ export const DotMenu: React.FC<DotMenuProps> = ({
         const rect = trig.getBoundingClientRect();
         const menuH = menuRef.current?.offsetHeight || 200;
         const spaceBelow = window.innerHeight - rect.bottom;
-        const openUp = spaceBelow < menuH + 12 && rect.top > menuH + 12;
+        const openUp = spaceBelow < menuH + 12 && rect.top > menuH + 12 + topClear();
         const top = openUp ? rect.top - menuH - 4 : rect.bottom + 4;
         const left = Math.max(8, Math.min(window.innerWidth - MENU_WIDTH - 8, rect.right - MENU_WIDTH));
         // Bail if nothing actually changed — every scroll event in the page

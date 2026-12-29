@@ -53,7 +53,7 @@ export const Login: React.FC = () => {
     };
 
     return (
-        <div id="auth-container" className="container" style={{ maxWidth: '400px', paddingTop: '100px' }}>
+        <div id="auth-container" className="container" style={{ maxWidth: '400px', paddingTop: 'max(100px, calc(var(--top-clear) + 16px))' }}>
             <section className="form-container">
                 <h2 style={{ textAlign: 'center', marginBottom: '2rem' }}>ログイン / サインアップ</h2>
                 <form onSubmit={handleLogin}>

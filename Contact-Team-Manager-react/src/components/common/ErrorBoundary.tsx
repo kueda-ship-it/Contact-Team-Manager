@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
     public render() {
         if (this.state.hasError) {
             return (
-                <div style={{ padding: '20px', backgroundColor: '#1E1E1E', color: '#ff6b6b', height: '100vh', width: '100vw', boxSizing: 'border-box', overflowY: 'auto' }}>
+                <div style={{ padding: 'calc(20px + var(--top-clear, 0px)) 20px 20px', backgroundColor: '#1E1E1E', color: '#ff6b6b', height: '100vh', width: '100vw', boxSizing: 'border-box', overflowY: 'auto' }}>
                     <h2>アプリでエラーが発生しました</h2>
                     <p>この画面のスクリーンショットを管理者に報告してください。</p>
                     <div style={{ marginTop: '20px', padding: '15px', backgroundColor: '#333', borderRadius: '5px', wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>

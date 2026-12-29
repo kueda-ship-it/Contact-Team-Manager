@@ -397,7 +397,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     // ... (Render part)
 
     return (
-        <div style={{ padding: '20px', color: 'var(--text-main)', height: '100%', overflowY: 'auto', position: 'relative', animation: 'fadeIn 0.3s ease-in-out' }}>
+        <div className="dashboard-root" style={{ padding: '20px', color: 'var(--text-main)', height: '100%', overflowY: 'auto', position: 'relative', animation: 'fadeIn 0.3s ease-in-out' }}>
             <div style={{ marginBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '15px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '15px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                     <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 700 }}>ダッシュボード</h2>
@@ -1442,7 +1442,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {selectedReplyCount && (
                 <div className="modal-overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100000 }} onClick={() => setSelectedReplyCount(null)}>
-                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '600px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: '85vh', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100001 }}>
+                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '600px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: 'var(--modal-max-h)', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100001 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
                             <div>
                                 <h3 style={{ margin: 0, fontSize: '1.2rem' }}>返信数 {selectedReplyCount} 件の分析</h3>
@@ -1491,7 +1491,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {selectedUser && (
                 <div className="modal-overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100000 }} onClick={() => setSelectedUser(null)}>
-                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '560px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: '85vh', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100001 }}>
+                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '560px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: 'var(--modal-max-h)', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100001 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
                             <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{selectedUser} の詳細統計</h3>
                             <button className="btn btn-sm btn-outline" onClick={() => setSelectedUser(null)} style={{ padding: '0 8px', height: '32px' }}>✕</button>
@@ -1569,7 +1569,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {selectedThread && (
                 <div className="modal-overlay" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100002 }} onClick={() => setSelectedThread(null)}>
-                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: '85vh', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100003 }}>
+                    <div className="modal glass-panel" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '640px', width: '90%', animation: 'modalFadeIn 0.3s ease-out', padding: '30px', maxHeight: 'var(--modal-max-h)', overflowY: 'auto', border: '1px solid var(--glass-border)', boxShadow: '0 15px 50px rgba(0,0,0,0.6)', position: 'relative', zIndex: 100003 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '15px', gap: '10px' }}>
                             <div style={{ minWidth: 0 }}>
                                 <h3 style={{ margin: 0, fontSize: '1.1rem' }}>{selectedThread.title}</h3>
