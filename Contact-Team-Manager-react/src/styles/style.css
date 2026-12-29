@@ -1,4 +1,8 @@
 :root {
+    /* 画面の上の見出しの高さ（iPhone のホーム画面から開いたときは --top-clear の分だけ高い） */
+    --app-header-h: calc(50px + var(--top-clear));
+    /* モーダルの高さの上限。上を下げた分だけ縮め、下へはみ出させない */
+    --modal-max-h: min(85vh, calc(100vh - var(--top-clear) - 40px));
     --primary: #6264A7;
     --primary-light: #8B8CC7;
     --primary-dark: #464775;
@@ -613,12 +617,13 @@ body.light-mode .side-panel-title {
 
 /* Main Header Style - Restored */
 header {
-    height: 50px;
+    /* 帯は画面の上端まで伸ばし、中身だけを iPhone の時計とぼかしの下へ下げる（styles/ios-top.css。PC は 0px） */
+    height: var(--app-header-h);
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: var(--top-clear) 20px 0;
     background: var(--glass);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -848,8 +853,8 @@ body {
 /* --- Dashboard Layout --- */
 .main-wrapper {
     display: flex;
-    height: calc(100vh - 50px);
-    margin-top: 50px;
+    height: calc(100vh - var(--app-header-h));
+    margin-top: var(--app-header-h);
     padding-left: 88px;
     /* 72px (Sidebar) + 16px (Gap) - Reduced from 256px to widen main area */
     padding-right: 0;
@@ -933,7 +938,7 @@ body {
     flex-shrink: 0;
     border-right: 1px solid var(--glass-border);
     position: fixed;
-    top: 50px;
+    top: var(--app-header-h);
     left: 0;
     bottom: 0;
     z-index: 6000;
@@ -1358,7 +1363,7 @@ body:not(.light-mode) .rich-editor * {
     width: 320px;
     flex-shrink: 0;
     height: auto;
-    max-height: calc(100vh - 60px);
+    max-height: calc(100vh - 10px - var(--app-header-h));
     align-self: flex-start;
     overflow-y: auto !important;
     display: flex;
@@ -1653,7 +1658,7 @@ body.light-mode .feed-list.is-scrolling {
         0 8px 24px rgba(0, 0, 0, 0.4),
         inset 0 1px 0 rgba(255,255,255,0.08);
     z-index: 20000;
-    max-height: 85vh;
+    max-height: var(--modal-max-h);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -1665,7 +1670,7 @@ body.light-mode .feed-list.is-scrolling {
     max-width: 95vw;
     /* セクションを切り替えても枠の大きさを変えない */
     height: 620px;
-    max-height: 85vh;
+    max-height: var(--modal-max-h);
 }
 
 .settings-body {
@@ -1768,7 +1773,7 @@ body.light-mode .settings-nav-item:hover {
 
 @media (max-width: 768px) {
     .modal.settings-modal {
-        height: 85vh;
+        height: var(--modal-max-h);
     }
 
     .settings-body {
@@ -3265,6 +3270,15 @@ body:not(.light-mode) .rich-editor .mention {
     z-index: 10000;
 }
 
+/* 全画面に重ねる物は、中身を iPhone の時計とぼかしの下から始める（PC は 0px で変わらない）。
+   余白（padding）は各画面が style で決めているため、透明な上の枠線で下げる */
+.modal-overlay,
+.image-preview-overlay,
+.pdf-preview-overlay,
+.preview-overlay {
+    border-top: var(--top-clear) solid transparent;
+}
+
 .modal {
     background: var(--card-bg);
     padding: 2rem;
@@ -4201,8 +4215,7 @@ body.menu-open .quick-reply-form {
 /* --- Mobile PWA Design (Max-width: 768px) --- */
 @media (max-width: 768px) {
     header {
-        padding: 0 10px;
-        height: 50px;
+        padding: var(--top-clear) 10px 0;
     }
 
     .logo-text {
@@ -4231,9 +4244,6 @@ body.menu-open .quick-reply-form {
 
     .main-wrapper {
         padding-left: 0 !important;
-        padding-bottom: 60px !important;
-        /* Space for bottom nav */
-        height: calc(100vh - 50px);
         overflow: hidden;
     }
 
@@ -4381,64 +4391,90 @@ body.menu-open .quick-reply-form {
         visibility: visible !important;
     }
 
-    /* Bottom Nav Styles */
-    .mobile-bottom-nav {
-        display: flex !important;
+    /* ---- 下のタブ ----
+       標準の部品（components/common/liquid・app-ui-standard）を使う。ここではアプリの色と重なり順だけを決める。
+       モーダル(9999〜)より下、一覧・チーム一覧(6000)より上 */
+    body {
+        --lgt-accent: var(--accent);
+        --lgt-page: #050505;
+        --lgt-z: 9000;
+        /* 本文の最後の行がバーに隠れないための余白（.lgt-safe-bottom と同じ量） */
+        --tab-space: calc(var(--lgt-height) + var(--lgt-inset) + 26px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.light-mode {
+        --lgt-accent: #007f88;
+        --lgt-page: #f0f2f5;
+        --lgt-ink: rgba(60, 64, 67, 0.92);
+        --lgt-glass: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 件数。バー（.lgt）と同じ場所・同じ並びの透明な板 */
+    .tab-counts {
         position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: calc(60px + env(safe-area-inset-bottom, 12px) - 16px);
-        background: var(--glass);
-        backdrop-filter: blur(var(--glass-blur));
-        -webkit-backdrop-filter: blur(var(--glass-blur));
-        border-top: 1px solid var(--glass-border);
-        z-index: 9000;
-        justify-content: space-around;
-        align-items: center;
-        padding-bottom: calc(env(safe-area-inset-bottom, 12px) - 16px);
-    }
-
-    .nav-item {
+        bottom: calc(var(--lgt-inset) - var(--screen-drop, 0px));
+        left: var(--lgt-inset);
+        right: var(--lgt-inset);
+        max-width: var(--lgt-max-width);
+        margin: 0 auto;
+        height: var(--lgt-height);
+        padding: 0 12px;
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: transparent;
-        border: none;
-        color: var(--text-muted);
-        gap: 4px;
+        z-index: calc(var(--lgt-z) + 1);
+        pointer-events: none;
+        transform: translateZ(0);
+    }
+
+    .tab-counts-slot {
         flex: 1;
-        cursor: pointer;
-    }
-
-    .nav-item.active {
-        color: var(--accent);
-    }
-
-    .nav-item span {
-        font-size: 10px;
-        font-weight: 600;
-    }
-
-    .nav-icon-wrapper {
+        min-width: 0;
         position: relative;
     }
 
-    .nav-badge {
+    .tab-count {
         position: absolute;
-        top: -4px;
-        right: -8px;
-        background: var(--accent);
-        color: white;
+        top: 6px;
+        left: calc(50% + 7px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 8px;
+        background: #007f88;
+        color: #fff;
         font-size: 10px;
-        padding: 2px 5px;
-        border-radius: 10px;
-        min-width: 15px;
-        text-align: center;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
     }
 
-    .nav-badge.danger {
+    .tab-count--pending {
         background: var(--danger);
+    }
+
+    /* 本文はバーの下まで流し、最後の行だけをバーの上に出す */
+    .feed-list {
+        padding-bottom: var(--tab-space) !important;
+    }
+
+    .teams-sidebar,
+    .side-panel,
+    .dashboard-root {
+        padding-bottom: var(--tab-space) !important;
+    }
+
+    /* 未完了のタブ。見出しのすぐ下から画面の下端まで使う（PC の右サイドバー用の top: 70px を効かせない） */
+    .side-panel {
+        top: 0;
+        max-height: 100%;
+    }
+
+    /* 画像プレビューの閉じるボタン。スマホでは画像の外（右上 -40px）が画面の外に出るので、画像の内側の角に置く */
+    .image-preview-close {
+        top: 8px !important;
+        right: 8px !important;
     }
 
     .desktop-only-postform {
@@ -4448,7 +4484,8 @@ body.menu-open .quick-reply-form {
     /* FAB (Floating Action Button) */
     .mobile-fab {
         position: fixed;
-        bottom: calc(60px + env(safe-area-inset-bottom, 15px) + 34px);
+        /* ボトムタブの上。--screen-drop はキーボードの後のずれ（liquid/screen-bottom） */
+        bottom: calc(var(--lgt-height) + var(--lgt-inset) + 16px - var(--screen-drop, 0px));
         right: 20px;
         width: 56px;
         height: 56px;
@@ -4482,7 +4519,8 @@ body.menu-open .quick-reply-form {
         display: flex;
         flex-direction: column;
         animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        padding: env(safe-area-inset-top, 20px) 0 0 0;
+        /* 中身は iPhone の時計とぼかしの下から（styles/ios-top.css） */
+        padding: var(--top-clear) 0 0 0;
     }
 
     .mobile-post-modal-header {
@@ -4617,6 +4655,8 @@ body.menu-open .quick-reply-form {
         color: rgba(255, 255, 255, 0.4) !important;
         font-weight: 500 !important;
         text-align: left !important;
+        /* 日時の欄が隣に並ぶので、幅 360px でも「件名を追加してください」が最後まで入る大きさにする */
+        font-size: 0.85rem !important;
     }
 
 
@@ -4866,7 +4906,6 @@ body.light-mode .btn-status.btn-revert:hover svg { stroke: #7B1FA2 !important; f
 /* Desktop Defaults - MUST BE OUTSIDE @media query */
 @media (min-width: 769px) {
 
-    .mobile-bottom-nav,
     .mobile-fab,
     .mobile-post-modal {
         display: none !important;
@@ -4877,7 +4916,7 @@ body.light-mode .btn-status.btn-revert:hover svg { stroke: #7B1FA2 !important; f
     /* Ensure mobile tabs don't cause padding/layout issues on PC */
     .main-wrapper {
         padding-bottom: 0 !important;
-        height: calc(100vh - 50px) !important;
+        height: calc(100vh - var(--app-header-h)) !important;
     }
 
     /* Ensure both sidebars and main layout are visible regardless of mobile active tab state */
@@ -5365,19 +5404,6 @@ body.light-mode .status-filter-label--open {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-main);
 }
-
-/* EMERGENCY FIX: Ensure bottom nav is hidden on PC */
-@media screen and (min-width: 769px) {
-    .mobile-bottom-nav {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        height: 0 !important;
-        pointer-events: none !important;
-        z-index: -1 !important;
-    }
-}
-
 
 @media screen and (min-width: 769px) {
 

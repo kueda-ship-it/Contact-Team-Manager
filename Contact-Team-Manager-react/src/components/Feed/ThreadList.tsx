@@ -2044,6 +2044,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                             </div>
                         )}
                         <button
+                            className="image-preview-close"
                             onClick={() => setPreviewImageUrl(null)}
                             style={{
                                 position: 'absolute',
@@ -2084,7 +2085,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                     onClick={closePdfPreview}
                 >
                     <div
-                        style={{ position: 'relative', width: '90vw', height: '90vh', background: '#fff', borderRadius: '10px', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 50px rgba(0,0,0,0.6)' }}
+                        style={{ position: 'relative', width: '90vw', height: 'min(90vh, calc(100vh - var(--top-clear) - 20px))', background: '#fff', borderRadius: '10px', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 50px rgba(0,0,0,0.6)' }}
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 12px', background: '#2b2b2b', color: '#fff', flexShrink: 0 }}>

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { topClear } from '../../utils/topClear';
 
 interface WaterDateTimePickerProps {
     value: string;          // "YYYY-MM-DDTHH:mm" format
@@ -164,7 +165,7 @@ export function WaterDateTimePicker({
         if (!triggerRef.current) return;
         const rect = triggerRef.current.getBoundingClientRect();
         const panelH = 340; // 推定高さ
-        const spaceAbove = rect.top;
+        const spaceAbove = rect.top - topClear();
         const spaceBelow = window.innerHeight - rect.bottom;
         const panelW = 260; // パネルの幅
         let left = rect.left;

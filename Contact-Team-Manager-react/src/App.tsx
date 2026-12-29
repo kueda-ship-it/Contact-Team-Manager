@@ -536,6 +536,7 @@ function App() {
       {!isMobilePostFormOpen && (activeMobileTab === 'feed' || activeMobileTab === 'teams') && viewMode !== 'dashboard' && (
         <button
           className="mobile-fab"
+          data-screen-bottom=""
           onClick={() => setIsMobilePostFormOpen(true)}
           title="新規投稿"
         >

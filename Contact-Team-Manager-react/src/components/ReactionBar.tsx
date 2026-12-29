@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { topClear } from '../utils/topClear';
 
 interface ReactionPickerProps {
     anchorRef: React.RefObject<HTMLElement | null>;
@@ -21,7 +22,7 @@ export const ReactionPicker: React.FC<ReactionPickerProps> = ({ anchorRef, onSel
         const rect = anchor.getBoundingClientRect();
         const w = pickerRef.current?.offsetWidth || 250;
         const h = pickerRef.current?.offsetHeight || 100;
-        const openDown = rect.top < h + 12;
+        const openDown = rect.top < h + 12 + topClear();
         const top = openDown ? rect.bottom + 6 : rect.top - h - 6;
         const left = Math.max(8, Math.min(window.innerWidth - w - 8, rect.left));
         setPos(prev => (prev && prev.top === top && prev.left === left) ? prev : { top, left });

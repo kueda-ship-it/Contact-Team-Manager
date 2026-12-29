@@ -1,0 +1,121 @@
+/* ============================================================
+   liquid-tabbar — 見た目。色・大きさは下の変数だけ差し替える。
+   動きの調整値は liquid-tabbar.ts / .js の DEFAULT_TUNING。
+   元: live-tracker index.css「Liquid Glass tab bar」節（2026-12-23 の版）
+   ============================================================ */
+:root {
+  --lgt-accent: #a78bfa;                 /* 選択中の色。アプリの色に替えるのは、ふつうここだけ */
+  --lgt-ink: rgba(255, 255, 255, 0.92);  /* 非選択の色 */
+  --lgt-glass: rgba(56, 55, 68, 0.58);   /* バーのガラスの色 */
+  --lgt-page: #0a091c;                   /* レンズの端に映る、バーの外の色。アプリの背景色に合わせる */
+  --lgt-height: 62px;
+  --lgt-inset: 20px;                     /* 画面の左右・下端からの距離 */
+  --lgt-max-width: 480px;
+  --lgt-z: 101;
+}
+
+/* iOS で画面を引っ張った時に、固定したバーが一緒に流れるのを防ぐ */
+html, body { overscroll-behavior-y: none; }
+
+.lgt {
+  position: fixed;
+  /* iOS 26 のタブバーの実測: 左右20pt / 下端から20pt。
+     セーフエリアを足すと実機で浮きすぎるため足さない（ホームバーはこの帯に収まる）。
+     --screen-drop は、キーボードの後に iOS が下端を見失った時だけ入る（screen-bottom） */
+  bottom: calc(var(--lgt-inset) - var(--screen-drop, 0px));
+  left: var(--lgt-inset);
+  right: var(--lgt-inset);
+  box-sizing: border-box;
+  max-width: var(--lgt-max-width);
+  margin: 0 auto;
+  height: var(--lgt-height);
+  z-index: var(--lgt-z);
+  touch-action: none;           /* なぞる操作をスクロールに取られない */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* iOS のオーバースクロールで position:fixed が流れないよう GPU 層に固定 */
+  transform: translateZ(0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+.lgt *, .lgt *::before, .lgt *::after { box-sizing: border-box; }
+
+/* バー本体: 後ろが透けるガラス。縁の線は .lgt-rim に分ける */
+.lgt-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--lgt-height) / 2);
+  background: var(--lgt-glass);
+  backdrop-filter: blur(8px) saturate(180%);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30);
+  will-change: transform;
+}
+.lgt-rim {                              /* ごく細い縁の光 */
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--lgt-height) / 2);
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 0.7px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -0.7px 0 rgba(255, 255, 255, 0.12);
+}
+
+.lgt-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;              /* 端のタブでも、レンズとバーのすき間が4pxになる */
+}
+
+.lgt-item {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--lgt-height) - 6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lgt-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.lgt-item:focus-visible {
+  outline: 2px solid var(--lgt-accent);
+  outline-offset: -4px;
+  border-radius: 999px;
+}
+.lgt-item.is-active { color: var(--lgt-accent); }
+
+.lgt-inner { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.lgt-icon { position: relative; display: block; width: 26px; height: 26px; flex-shrink: 0; }
+.lgt-icon svg { position: absolute; inset: 0; width: 26px; height: 26px; display: block; }
+.lgt-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* 6項目からは、文字を少し小さく */
+.lgt:has(.lgt-item:nth-child(6)) .lgt-label { font-size: 9px; }
+
+/* 選択中の暗い形。位置・大きさ・濃さは JS が毎フレーム書き込む */
+.lgt-lens {
+  position: absolute;
+  left: 0; top: 0; width: 0; height: 0;
+  border-radius: 999px;
+  pointer-events: none;
+}
+/* 動いている間のレンズ（屈折と縁の光） */
+.lgt-lens-gl { position: absolute; max-width: none; pointer-events: none; visibility: hidden; }
+/* 動いている間は、並び・縁の線・レンズをまとめて canvas が描く */
+.lgt.is-moving .lgt-lens-gl { visibility: visible; }
+.lgt.is-moving :is(.lgt-row, .lgt-rim, .lgt-lens) { opacity: 0; }
+
+/* 本文がバーに隠れないよう、スクロールする本文に付ける */
+.lgt-safe-bottom {
+  padding-bottom: calc(var(--lgt-height) + var(--lgt-inset) + 26px + env(safe-area-inset-bottom, 0px));
+}

@@ -73,7 +73,7 @@ export const WhatsNewModal: React.FC = () => {
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 100000 }}
             onClick={close}
         >
-            <div className="modal" style={{ maxWidth: '560px', width: '100%', maxHeight: '85vh', padding: '24px', borderRadius: '16px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal" style={{ maxWidth: '560px', width: '100%', maxHeight: 'var(--modal-max-h)', padding: '24px', borderRadius: '16px' }} onClick={(e) => e.stopPropagation()}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px', flexShrink: 0 }}>
                     <span style={{ fontSize: '1.4rem' }}>📢</span>
                     <h2 style={{ margin: 0, fontSize: '1.15rem' }}>新機能のお知らせ</h2>
