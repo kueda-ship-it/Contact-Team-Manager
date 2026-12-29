@@ -130,12 +130,28 @@ function App() {
 
   const { popularTeamId, loading: popularLoading } = usePopularTeamId(user?.id);
 
+  // スマホの起動直後に、チーム一覧のタブを出したか（ログインごとに 1 回だけ）。
+  // currentTeamId === null は管理者の「すべてのチーム」でもあるので、null のたびに一覧へ戻してはいけない
+  const teamsTabShownRef = useRef(false);
+
   // Redirect non-admins to their first team if no team is selected
   // Priority: 1. Popular team (most posts) 2. First membership team
   useEffect(() => {
-    if (!authLoading && !membershipsLoading && !popularLoading && user && currentTeamId === null) {
+    if (!user) {
+      teamsTabShownRef.current = false;
+      return;
+    }
+    if (currentTeamId !== null) {
+      // 通知などから先にチームが決まったときも、起動直後の一覧は済んだものとする
+      teamsTabShownRef.current = true;
+      return;
+    }
+    if (!authLoading && !membershipsLoading && !popularLoading) {
       // Switch tab to 'teams' to enforce team selection first on mobile
-      setActiveMobileTab('teams');
+      if (!teamsTabShownRef.current) {
+        teamsTabShownRef.current = true;
+        setActiveMobileTab('teams');
+      }
 
       if (profile?.role !== 'Admin' && memberships.length > 0) {
         const teamToSet = popularTeamId || memberships[0].team_id;
