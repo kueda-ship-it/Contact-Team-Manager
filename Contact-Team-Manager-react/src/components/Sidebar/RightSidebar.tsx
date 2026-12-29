@@ -20,9 +20,11 @@ interface RightSidebarProps {
         mutateThread: (threadId: string, patch: Record<string, any> | ((t: any) => any)) => void;
     };
     onThreadClick?: (threadId: string) => void;
+    /** 未完了（連絡待ちを除く）の件数が変わったとき。スマホのタブの件数に使う */
+    onPendingCountChange?: (count: number) => void;
 }
 
-export const RightSidebar: React.FC<RightSidebarProps> = ({ currentTeamId, threadsData, onThreadClick }) => {
+export const RightSidebar: React.FC<RightSidebarProps> = ({ currentTeamId, threadsData, onThreadClick, onPendingCountChange }) => {
     // We use main threadsData only for mentions and general structure, but for "Not Finished", 
     // we must fetch ALL pending tasks independently of the main feed's limit/filter.
     const { threads: mainThreads, loading: mainLoading, refetch: mainRefetch, mutateThread } = threadsData;
@@ -346,6 +348,11 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({ currentTeamId, threa
 
     const notFinishedThreads = pendingThreads.filter(t => !t.waiting_contact);
     const waitingThreads = pendingThreads.filter(t => t.waiting_contact);
+
+    const notFinishedCount = notFinishedThreads.length;
+    React.useEffect(() => {
+        onPendingCountChange?.(notFinishedCount);
+    }, [notFinishedCount, onPendingCountChange]);
 
     const scrollToThread = (threadId: string) => {
         if (onThreadClick) {

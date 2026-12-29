@@ -97,6 +97,8 @@ function App() {
   const [sortAscending, setSortAscending] = useState(true);
   const [scrollToThreadId, setScrollToThreadId] = useState<string | null>(null);
   const [activeMobileTab, setActiveMobileTab] = useState<'teams' | 'feed' | 'pending'>('feed');
+  // 右サイドバーが数えた未完了の件数（見出しの Not Finished と同じ数）
+  const [pendingCount, setPendingCount] = useState(0);
   const [isMobilePostFormOpen, setIsMobilePostFormOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
@@ -544,6 +546,7 @@ function App() {
             currentTeamId={currentTeamId}
             threadsData={threadsData}
             onThreadClick={handleSidebarThreadClick}
+            onPendingCountChange={setPendingCount}
           />
         </div>
       </div>
@@ -625,7 +628,7 @@ function App() {
             }
           }}
           unreadCount={unreadTeams.size}
-          pendingCount={0}
+          pendingCount={pendingCount}
         />
       )}
     </div>
