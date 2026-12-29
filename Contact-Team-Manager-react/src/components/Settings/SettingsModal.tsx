@@ -862,6 +862,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                             <input
                                                 type="file"
                                                 accept="image/*"
+                                                className="team-icon-file"
                                                 style={{ fontSize: '0.8rem' }}
                                                 onMouseDown={() => { filePickerActiveRef.current = true; setTimeout(() => { filePickerActiveRef.current = false; }, 2000); }}
                                                 onChange={(e) => {
@@ -967,7 +968,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
 
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                     {membersLoading ? <SpinnerBlock /> : members.map((m: any) => (
-                                        <div key={m.user_id} style={{
+                                        <div key={m.user_id} className="member-row" style={{
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
@@ -1150,7 +1151,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                                 borderRadius: '8px',
                                                 background: 'rgba(255,255,255,0.03)'
                                             }}>
-                                                <span style={{ fontSize: '0.85rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}># {c.name}</span>
+                                                <span className="channel-row-name" style={{ fontSize: '0.85rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}># {c.name}</span>
                                                 <button
                                                     className="btn btn-sm btn-outline"
                                                     style={{ height: '28px', boxSizing: 'border-box', padding: '0 10px', fontSize: '0.75rem' }}
@@ -1178,7 +1179,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                     {activeTab === 'admin-users' && isAdmin && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                             {/* --- User Management Header Stats --- */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+                            <div className="admin-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
                                 {[
                                     { label: '全ユーザー', value: profiles.length, color: 'var(--text-main)', gradient: 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%)', border: 'rgba(255,255,255,0.1)', glow: 'rgba(255,255,255,0.05)', filter: 'all' as const },
                                     { label: '管理者', value: profiles.filter(p => p.role === 'Admin').length, color: '#FF6B6B', gradient: 'linear-gradient(135deg, rgba(255,107,107,0.1) 0%, rgba(255,107,107,0.04) 100%)', border: 'rgba(255,107,107,0.25)', glow: 'rgba(255,107,107,0.12)', filter: 'Admin' as const },
@@ -1272,7 +1273,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                                     ロール別権限一覧
                                 </h4>
                                 <div style={{ overflowX: 'auto' }}>
-                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+                                    <table className="role-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
                                         <thead>
                                             <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                                                 <th style={{ textAlign: 'left', padding: '8px 12px', color: 'var(--text-muted)', fontWeight: 600, width: '40%' }}>機能</th>
@@ -1375,7 +1376,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, c
                             </div>
 
                             {/* --- User Card Grid --- */}
-                            <div style={{ 
+                            <div className="user-card-grid" style={{ 
                                 display: 'grid', 
                                 gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', 
                                 gap: '15px', 

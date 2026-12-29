@@ -53,7 +53,7 @@ export function NotificationBell({ onNotificationClick }: NotificationBellProps)
     };
 
     return (
-        <div ref={wrapperRef} style={{ position: 'relative' }}>
+        <div ref={wrapperRef} className="notif-bell" style={{ position: 'relative' }}>
             <button
                 className="btn icon-btn gear-btn-unified"
                 onClick={handleToggle}
@@ -88,7 +88,7 @@ export function NotificationBell({ onNotificationClick }: NotificationBellProps)
             </button>
 
             {open && (
-                <div style={{
+                <div className="notif-panel" style={{
                     position: 'absolute',
                     top: 'calc(100% + 8px)',
                     right: 0,

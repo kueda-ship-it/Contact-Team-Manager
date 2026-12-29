@@ -264,6 +264,9 @@ export const ThreadList: React.FC<ThreadListProps> = ({
                 let changed = false;
                 for (const entry of entries) {
                     const el = entry.target as HTMLElement;
+                    // スマホで別のタブを開いている間は高さが 0 になる。測ると折りたたみが外れ、
+                    // 戻ったときに一覧の位置がずれるので、前の結果を残す
+                    if (el.getClientRects().length === 0) continue;
                     const id = el.getAttribute('data-measure-id');
                     if (id) {
                         const maxHeight = id.startsWith('reply-') ? COLLAPSE_MAX_HEIGHT.reply : COLLAPSE_MAX_HEIGHT.thread;
@@ -389,7 +392,23 @@ export const ThreadList: React.FC<ThreadListProps> = ({
     // 位置を合わせ終えた表示のキー。合わせる前のスクロール（前の表示の DOM）で記憶を上書きしないために使う
     const readyViewKeyRef = React.useRef<string | null>(null);
 
+    // スマホでは別のタブを開いている間、一覧が display: none で高さ 0 になる。その間に位置を合わせても
+    // 効かず、出したときに一番古い投稿から始まってしまう。見えているかを覚え、出したときに合わせ直す。
+    const [listShown, setListShown] = React.useState(true);
+    const listMounted = !(threadsLoading && threads.length === 0);
     React.useEffect(() => {
+        const el = threadListRef.current;
+        if (!el) return;
+        const observer = new ResizeObserver(() => setListShown(el.clientHeight > 0));
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [listMounted]);
+
+    React.useEffect(() => {
+        if (!listShown && !scrollToThreadId) {
+            readyViewKeyRef.current = null;
+            return;
+        }
         if (readyViewKeyRef.current === viewKey || threadsLoading) return;
         const el = threadListRef.current;
         if (!el) return;
@@ -405,7 +424,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({
             readyViewKeyRef.current = viewKey;
         }, 150);
         return () => clearTimeout(timer);
-    }, [viewKey, sortAscending, threads.length, threadsLoading, scrollToThreadId]);
+    }, [viewKey, sortAscending, threads.length, threadsLoading, scrollToThreadId, listShown]);
 
     // 最新の端にいる間は、新しい投稿が来ても端に付いていく（動かしていれば位置はそのまま）
     React.useLayoutEffect(() => {

@@ -351,8 +351,9 @@ function App() {
       }
     }
 
-    // 2. Ensure we are in feed mode
+    // 2. Ensure we are in feed mode（スマホでは「未完了」のタブからフィードのタブへ移す）
     setViewMode('feed');
+    setActiveMobileTab('feed');
     // 3. Ensure we can see the thread.
     // スレッドの状態に合わせたフィルタ（未完了 / 連絡待ち / 完了済み）に切り替える。
     // 'all' だと既定50件に古い投稿が含まれずスクロール先が描画されない
@@ -394,7 +395,7 @@ function App() {
           <input
             type="text"
             className="search-input"
-            placeholder="検索 (CTRL+E)"
+            placeholder={isMobile ? '検索' : '検索 (CTRL+E)'}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -414,7 +415,7 @@ function App() {
             </svg>
           </button>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="header-me" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {profile?.avatar_url && (
               <img
                 src={profile.avatar_url}
