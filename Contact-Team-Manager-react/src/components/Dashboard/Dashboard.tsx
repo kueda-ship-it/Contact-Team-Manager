@@ -405,10 +405,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         <img src={currentTeam.avatar_url} alt="" style={{ width: '32px', height: '32px', borderRadius: '4px', objectFit: 'cover' }} />
                     )}
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.08)', padding: '4px 12px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.1)' }}>
+                <div className="dash-filters" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                    <div className="dash-period" style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255,255,255,0.08)', padding: '4px 12px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.1)' }}>
                         <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>期間:</span>
-                        <div style={{ display: 'flex', gap: '4px' }}>
+                        <div className="dash-period-buttons" style={{ display: 'flex', gap: '4px' }}>
                             {[
                                 { id: 'all', label: 'すべて' },
                                 { id: 'year', label: '年' },
@@ -438,6 +438,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
                         {period === 'year' && (
                             <select
+                                className="dash-period-detail"
                                 value={selectedYear}
                                 onChange={(e) => setSelectedYear(Number(e.target.value))}
                                 style={{
@@ -456,7 +457,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         )}
 
                         {period === 'month' && (
-                            <div style={{ display: 'flex', gap: '5px', marginLeft: '10px' }}>
+                            <div className="dash-period-detail" style={{ display: 'flex', gap: '5px', marginLeft: '10px' }}>
                                 <select
                                     value={selectedYear}
                                     onChange={(e) => setSelectedYear(Number(e.target.value))}
@@ -491,7 +492,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         )}
 
                         {period === 'custom' && (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '10px' }}>
+                            <div className="dash-period-detail" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '10px' }}>
                                 <input
                                     type="date"
                                     value={startDate}
@@ -522,7 +523,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             </div>
                         )}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '15px', background: 'rgba(255,255,255,0.08)', padding: '8px 20px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}>
+                    <div className="dash-team" style={{ display: 'flex', alignItems: 'center', gap: '15px', background: 'rgba(255,255,255,0.08)', padding: '8px 20px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 4px 15px rgba(0,0,0,0.2)' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -681,19 +682,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px', marginBottom: '30px' }}>
+                    <div className="dash-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px', marginBottom: '30px' }}>
                         <div className="task-card" style={{ padding: '25px' }}>
                             <h3 style={{ fontSize: '1rem', fontWeight: 600, margin: '0 0 4px 0', color: 'var(--text-muted)' }}>連絡内容の傾向</h3>
                             <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', margin: '0 0 18px 0' }}>※本文の文言からの自動分類（推定）です</p>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                                <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr 70px 90px', gap: '10px', fontSize: '0.7rem', color: 'var(--text-muted)', paddingBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.05)', fontWeight: 600 }}>
+                                <div className="dash-trend-row" style={{ display: 'grid', gridTemplateColumns: '110px 1fr 70px 90px', gap: '10px', fontSize: '0.7rem', color: 'var(--text-muted)', paddingBottom: '4px', borderBottom: '1px solid rgba(255,255,255,0.05)', fontWeight: 600 }}>
                                     <div>カテゴリ</div>
                                     <div></div>
                                     <div style={{ textAlign: 'center' }}>件数</div>
                                     <div style={{ textAlign: 'center' }}>完了(中央値)</div>
                                 </div>
                                 {contactTrend.rows.map(row => (
-                                    <div key={row.category} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 70px 90px', gap: '10px', alignItems: 'center', fontSize: '0.85rem' }}>
+                                    <div key={row.category} className="dash-trend-row" style={{ display: 'grid', gridTemplateColumns: '110px 1fr 70px 90px', gap: '10px', alignItems: 'center', fontSize: '0.85rem' }}>
                                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', lineHeight: 1 }}>
                                             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: CATEGORY_COLORS[row.category], flexShrink: 0 }}></span>
                                             <span style={{ fontWeight: 600 }}>{row.category}</span>
@@ -747,7 +748,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px', marginBottom: '30px' }}>
+                    <div className="dash-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px', marginBottom: '30px' }}>
                         <div className="task-card" style={{ padding: '25px', position: 'relative', overflow: 'hidden' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                                 <h3 style={{ fontSize: '1rem', fontWeight: 600, margin: 0, color: 'var(--text-muted)' }}>返信数の分布</h3>
@@ -888,14 +889,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+                    <div className="dash-cards" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
                         <div className="card glass-panel" style={{ padding: '25px', overflow: 'hidden' }}>
                             <h3 style={{ margin: '0 0 20px 0', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                                 メンバー分析 (対応実積)
                             </h3>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 60px 80px 80px', gap: '10px', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '5px', borderBottom: '1px solid rgba(255,255,255,0.05)', fontWeight: 600 }}>
+                                <div className="dash-member-head" style={{ display: 'grid', gridTemplateColumns: '1fr 60px 80px 80px', gap: '10px', fontSize: '0.75rem', color: 'var(--text-muted)', paddingBottom: '5px', borderBottom: '1px solid rgba(255,255,255,0.05)', fontWeight: 600 }}>
                                     <div>メンバー</div>
                                     <div style={{ textAlign: 'right' }}>完了数</div>
                                     <div style={{ textAlign: 'right' }}>平均返信</div>
@@ -1257,10 +1258,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             const renderChart = (data: ReturnType<typeof calcMonthly>) => {
                                 const maxVal = Math.max(1, ...data.flatMap(d => [d.posts, d.completions, d.replies]));
                                 return (
-                                    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${months.length}, 1fr)`, gap: '10px', alignItems: 'end' }}>
+                                    <div className="dash-months" style={{ display: 'grid', gridTemplateColumns: `repeat(${months.length}, 1fr)`, gap: '10px', alignItems: 'end' }}>
                                         {data.map(d => (
                                             <div key={d.m} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', height: '150px' }}>
+                                                <div className="dash-bars" style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', height: '150px' }}>
                                                     {SERIES.map(s => (
                                                         <div key={s.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', height: '100%' }} title={`${d.m} ${s.label}: ${d[s.key]}件`}>
                                                             <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '2px' }}>{d[s.key] > 0 ? d[s.key] : ''}</span>
@@ -1268,7 +1269,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                                                         </div>
                                                     ))}
                                                 </div>
-                                                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{d.m}</span>
+                                                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                                                    <span className="desktop-only">{d.m}</span>
+                                                    <span className="mobile-only">{Number(d.m.slice(5))}月</span>
+                                                </span>
                                             </div>
                                         ))}
                                     </div>
