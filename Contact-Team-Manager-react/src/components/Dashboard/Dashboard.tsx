@@ -1035,7 +1035,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <div className="task-card" style={{ padding: '25px', marginTop: '20px' }}>
                         <h3 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '20px', color: 'var(--text-muted)' }}>チームバランス分析 (活動タイプと目標)</h3>
                         <div style={{ overflowX: 'auto' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
+                            <table className="dash-balance" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                                 <thead>
                                     <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-muted)' }}>
                                         <th style={{ padding: '10px', textAlign: 'left' }}>メンバー</th>

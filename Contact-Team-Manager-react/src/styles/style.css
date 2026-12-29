@@ -4471,6 +4471,11 @@ body.menu-open .quick-reply-form {
         max-height: 100%;
     }
 
+    /* PC の右端の余白。スマホでは一覧が左に寄って見えるので無くす */
+    .dashboard-layout {
+        padding-right: 0;
+    }
+
     /* 未完了のタブの見出し。幅 360px でも件数まで 1 行に収める */
     .side-panel-title {
         letter-spacing: 0.04em;
@@ -4591,6 +4596,66 @@ body.menu-open .quick-reply-form {
         font-family: var(--font-num);
         font-size: 0.55rem !important;
         white-space: nowrap;
+    }
+
+    /* チームバランス分析。5 列は入らないので、タイプを名前の下に置いて 4 列にする。数字は途中で折らない */
+    .dash-balance,
+    .dash-balance thead,
+    .dash-balance tbody {
+        display: block;
+    }
+
+    .dash-balance tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 48px 76px 76px;
+        column-gap: 6px;
+        align-items: center;
+        padding: 10px 0;
+    }
+
+    .dash-balance th,
+    .dash-balance td {
+        grid-row: 1 / span 2;
+        padding: 0 !important;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .dash-balance th {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .dash-balance tr > :nth-child(1) {
+        grid-area: 1 / 1;
+        overflow-wrap: anywhere;
+    }
+
+    .dash-balance tr > :nth-child(2) {
+        grid-area: 2 / 1;
+        text-align: left !important;
+    }
+
+    .dash-balance td:nth-child(2) {
+        padding-top: 2px !important;
+    }
+
+    .dash-balance td:nth-child(2) > span {
+        display: inline-block;
+        font-size: 0.7rem !important;
+        line-height: 1.4;
+        padding: 0 !important;
+        white-space: nowrap;
+    }
+
+    .dash-balance td span span {
+        white-space: nowrap;
+    }
+
+    /* 「データなし」の行 */
+    .dash-balance td:only-child {
+        grid-column: 1 / -1 !important;
+        padding: 10px 0 !important;
     }
 
     /* 画像プレビューの閉じるボタン。スマホでは画像の外（右上 -40px）が画面の外に出るので、画像の内側の角に置く */
