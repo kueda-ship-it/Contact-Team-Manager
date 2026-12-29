@@ -4237,8 +4237,8 @@ body.menu-open .quick-reply-form {
         gap: 5px;
     }
 
-    .user-profile>div:not(.avatar-container),
-    .theme-toggle-btn {
+    /* 名前と役割は出さない（設定のプロフィールで見られる）。配色の切り替えと通知のベルは残す */
+    .header-me {
         display: none !important;
     }
 
@@ -6224,4 +6224,251 @@ body.light-mode .feed-list .task-card .reply-item .reaction-bar .reaction-bubble
 
 body.light-mode .feed-list .task-card .reply-item .reaction-bar .reaction-bubble:not(.reaction-add):hover {
     background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ==== スマホの画面（幅 768px 以下）====
+   インラインの style と liquid-glass.css より後に効かせるため、最後にまとめて置く */
+@media (max-width: 768px) {
+    /* ---- 画面の上の見出し ---- */
+    header .logo {
+        display: none;
+    }
+
+    .header-search-container {
+        margin: 0 8px 0 0;
+        min-width: 0;
+    }
+
+    .user-profile .gear-btn-unified {
+        margin-right: 0 !important;
+    }
+
+    /* 通知の一覧は、ベルの位置でなく画面の幅に合わせて見出しのすぐ下に出す */
+    .notif-bell {
+        position: static !important;
+    }
+
+    .notif-bell > button {
+        position: relative;
+    }
+
+    .notif-panel {
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-height: 60vh !important;
+    }
+
+    body.light-mode .notif-panel {
+        background: #ffffff !important;
+        border-color: rgba(0, 0, 0, 0.12) !important;
+    }
+
+    /* ---- フィード ---- */
+    /* 指ではカードに「乗せる」ことができず、空白だけが残って見えるので、返信欄は最初から出す */
+    .feed-list .task-card .reply-form {
+        visibility: visible;
+    }
+
+    /* 一番下まで送ったとき、最後の投稿の送信ボタンに新規投稿の丸いボタンが重ならないようにする */
+    .feed-list {
+        padding-bottom: calc(var(--tab-space) + 64px) !important;
+    }
+
+    /* チャネル名は「…」で切らず、折り返して全部見せる */
+    .feed-list .team-badge {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        overflow-wrap: anywhere;
+        height: auto !important;
+        line-height: 1.4 !important;
+    }
+
+    .attachment-display,
+    .attachment-group,
+    .attachment-wrapper {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .attachment-thumb-large {
+        max-width: 100% !important;
+        max-height: 220px !important;
+    }
+
+    .attachment-name {
+        max-width: 200px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* ---- 新規投稿 ---- */
+    .mobile-post-modal .water-dtp-root {
+        margin-right: 10px;
+    }
+
+    body.light-mode .mobile-post-modal {
+        background: #f0f6fc;
+    }
+
+    body.light-mode .mobile-post-modal-header {
+        background: #ffffff;
+        border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    body.light-mode .mobile-post-modal-header .modal-subtitle {
+        color: #007f88;
+    }
+
+    body.light-mode .mobile-post-close-btn {
+        background: rgba(0, 0, 0, 0.06);
+        color: #3c4043;
+    }
+
+    body.light-mode .mobile-post-modal .post-form-row-1 {
+        border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+    }
+
+    body.light-mode .mobile-post-modal .post-subject-input::after {
+        background: rgba(0, 0, 0, 0.12) !important;
+    }
+
+    body.light-mode .mobile-post-modal .input-field::placeholder,
+    body.light-mode .mobile-post-modal .rich-editor[data-placeholder]:empty:before {
+        color: #5f6368 !important;
+    }
+
+    /* ---- 設定 ---- */
+    .modal.settings-modal {
+        width: calc(100vw - 20px);
+        max-width: none;
+        padding: 18px 16px;
+    }
+
+    /* 後ろの文字が透けて読みにくいので、スマホでは透かさない */
+    body.light-mode .modal.settings-modal {
+        background: #f0f6fc !important;
+    }
+
+    /* 項目は横に流さず、折り返して全部見せる */
+    .settings-nav {
+        flex-wrap: wrap;
+        flex-shrink: 0;
+        overflow: visible;
+        gap: 4px;
+    }
+
+    .settings-nav-item {
+        padding: 0 9px;
+        font-size: 0.8rem;
+    }
+
+    body.light-mode .settings-nav {
+        border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .settings-content {
+        padding-right: 0;
+    }
+
+    .notify-row {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .notify-row button {
+        height: 34px !important;
+    }
+
+    .notify-name,
+    .channel-row-name {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .settings-content input.team-icon-file {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+    }
+
+    body.light-mode .settings-content input.team-icon-file {
+        color: #333333 !important;
+    }
+
+    .member-row {
+        gap: 8px;
+    }
+
+    .member-row > span {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* 5 列は入らないので、機能の名前を 1 行目、4 つの役割の印を 2 行目に置く */
+    .role-table,
+    .role-table thead,
+    .role-table tbody {
+        display: block;
+    }
+
+    .role-table tr {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .role-table th,
+    .role-table td {
+        width: auto !important;
+        padding: 6px 0 !important;
+    }
+
+    .role-table th:first-child,
+    .role-table td:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: 0 !important;
+    }
+
+    .role-table th:first-child {
+        display: none;
+    }
+
+    .role-table th {
+        font-size: 0.7rem;
+    }
+
+    .user-card-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .settings-content .btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+/* 指で押した後、ホバーの色が付いたままにしない */
+@media (max-width: 768px) and (hover: none) {
+    .theme-toggle-btn:hover,
+    body.light-mode .theme-toggle-btn:hover {
+        color: inherit !important;
+        border-color: rgba(128, 128, 128, 0.4) !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .theme-toggle-btn:hover svg,
+    body.light-mode .theme-toggle-btn:hover svg {
+        stroke: currentColor !important;
+    }
 }

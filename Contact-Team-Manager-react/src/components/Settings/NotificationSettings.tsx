@@ -121,6 +121,7 @@ export const NotificationSettings: React.FC = () => {
                     return (
                         <div
                             key={ch.id}
+                            className="notify-row"
                             style={{
                                 display: 'grid',
                                 gridTemplateColumns: 'minmax(0, 1fr) 320px',
@@ -133,7 +134,7 @@ export const NotificationSettings: React.FC = () => {
                             }}
                         >
                             <div style={{ minWidth: 0 }}>
-                                <div style={{
+                                <div className="notify-name" style={{
                                     fontSize: '0.9rem', overflow: 'hidden',
                                     textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                                 }}>
